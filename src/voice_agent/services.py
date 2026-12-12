@@ -42,6 +42,10 @@ def build_stt(cfg: AgentConfig):
                 **_drop_empty(model=model, language=_language(cfg.language))
             ),
         )
+    if cfg.stt_provider == "google":
+        from .free_services import GoogleWebSTTService
+
+        return GoogleWebSTTService(language=cfg.language)
     raise ValueError(f"STT provider không hỗ trợ: {cfg.stt_provider}")
 
 
@@ -95,6 +99,10 @@ def build_tts(cfg: AgentConfig):
                 **_drop_empty(model=model, voice=cfg.tts_voice, language=_language(cfg.language))
             ),
         )
+    if cfg.tts_provider == "gtts":
+        from .free_services import GTTSService
+
+        return GTTSService(language=cfg.language, slow=cfg.tts_speed < 0.8)
     raise ValueError(f"TTS provider không hỗ trợ: {cfg.tts_provider}")
 
 

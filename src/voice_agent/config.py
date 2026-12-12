@@ -13,8 +13,8 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 LLM_PROVIDERS = ("openai", "anthropic")
-STT_PROVIDERS = ("openai", "deepgram")
-TTS_PROVIDERS = ("openai", "cartesia")
+STT_PROVIDERS = ("openai", "deepgram", "google")
+TTS_PROVIDERS = ("openai", "cartesia", "gtts")
 
 # Provider -> biến môi trường chứa API key.
 API_KEY_ENV = {
@@ -29,8 +29,10 @@ DEFAULT_MODELS = {
     ("llm", "anthropic"): "",  # để Pipecat chọn mặc định
     ("stt", "openai"): "gpt-4o-transcribe",
     ("stt", "deepgram"): "nova-3",
+    ("stt", "google"): "web-speech",
     ("tts", "openai"): "gpt-realtime-2.1-mini",
     ("tts", "cartesia"): "",  # để Pipecat chọn mặc định
+    ("tts", "gtts"): "gtts",
 }
 
 PLACEHOLDER_KEYS = {"", "sk-replace_me", "replace_me"}
@@ -48,6 +50,7 @@ class AgentConfig:
     persona: str = ""
 
     knowledge_path: Path = PROJECT_ROOT / "knowledge" / "faq.md"
+    schedule_path: Path = PROJECT_ROOT / "knowledge" / "schedule.json"
     kb_top_k: int = 3
     kb_min_score: float = 0.2
 
@@ -69,6 +72,7 @@ class AgentConfig:
     vad_stop_secs: float = 0.2
     vad_confidence: float = 0.7
     allow_interruptions: bool = True
+    idle_timeout_secs: float = 0.0
 
     api_keys: Mapping[str, str] = field(default_factory=dict, repr=False)
 
@@ -98,6 +102,7 @@ class AgentConfig:
         _check_range(errors, "VAD_CONFIDENCE", self.vad_confidence, 0.0, 1.0)
         _check_range(errors, "KB_TOP_K", self.kb_top_k, 1, 20)
         _check_range(errors, "KB_MIN_SCORE", self.kb_min_score, 0.0, 1.0)
+        _check_range(errors, "IDLE_TIMEOUT_SECS", self.idle_timeout_secs, 0.0, 300.0)
 
         if not self.agent_name.strip():
             errors.append("AGENT_NAME không được để trống")
@@ -127,9 +132,13 @@ class AgentConfig:
             f"voice={self.tts_voice} speed={self.tts_speed}",
             "vad": f"stop_secs={self.vad_stop_secs}, confidence={self.vad_confidence}",
             "interruptions": str(self.allow_interruptions),
+            "idle_timeout": f"{self.idle_timeout_secs}s"
+            if self.idle_timeout_secs > 0
+            else "disabled",
             **{
                 API_KEY_ENV[p]: mask_secret(self.api_key(p))
                 for p in sorted(self.required_providers())
+                if p in API_KEY_ENV
             },
         }
 
@@ -150,6 +159,9 @@ def load_config(env: Mapping[str, str] | None = None) -> AgentConfig:
     knowledge = Path(get("KNOWLEDGE_PATH", "knowledge/faq.md"))
     if not knowledge.is_absolute():
         knowledge = PROJECT_ROOT / knowledge
+    schedule = Path(get("SCHEDULE_PATH", "knowledge/schedule.json"))
+    if not schedule.is_absolute():
+        schedule = PROJECT_ROOT / schedule
 
     cfg = AgentConfig(
         agent_name=get("AGENT_NAME", "Trợ lý Day 26"),
@@ -157,6 +169,7 @@ def load_config(env: Mapping[str, str] | None = None) -> AgentConfig:
         greeting=get("AGENT_GREETING"),
         persona=get("AGENT_PERSONA"),
         knowledge_path=knowledge,
+        schedule_path=schedule,
         kb_top_k=_parse(errors, "KB_TOP_K", get("KB_TOP_K", "3"), int),
         kb_min_score=_parse(errors, "KB_MIN_SCORE", get("KB_MIN_SCORE", "0.2"), float),
         llm_provider=get("LLM_PROVIDER", "openai").lower() or "openai",
@@ -174,6 +187,7 @@ def load_config(env: Mapping[str, str] | None = None) -> AgentConfig:
         vad_stop_secs=_parse(errors, "VAD_STOP_SECS", get("VAD_STOP_SECS", "0.2"), float),
         vad_confidence=_parse(errors, "VAD_CONFIDENCE", get("VAD_CONFIDENCE", "0.7"), float),
         allow_interruptions=_parse_bool(errors, "ALLOW_INTERRUPTIONS", get("ALLOW_INTERRUPTIONS")),
+        idle_timeout_secs=_parse(errors, "IDLE_TIMEOUT_SECS", get("IDLE_TIMEOUT_SECS", "0"), float),
         api_keys={p: get(name) for p, name in API_KEY_ENV.items()},
     )
     if errors:

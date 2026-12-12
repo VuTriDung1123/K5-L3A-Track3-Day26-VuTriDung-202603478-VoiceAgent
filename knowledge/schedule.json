@@ -1,0 +1,58 @@
+{
+  "thu_hai": {
+    "label": "Thứ Hai",
+    "phong_dao_tao": "08:00 - 12:00 và 13:30 - 17:00 (nhận hồ sơ đăng ký môn và bảng điểm)",
+    "phong_ctsv": "08:00 - 12:00 và 13:30 - 17:00 (trả thẻ sinh viên, tư vấn học bổng)",
+    "phong_y_te": "07:30 - 17:30 (trực khám tổng quát)",
+    "xe_buyt": "06:30 - 20:30, giãn cách 30 phút mỗi chuyến (Tuyến 1 và Tuyến 2)",
+    "tu_van_tam_ly": "09:00 - 16:30 (theo lịch hẹn)"
+  },
+  "thu_ba": {
+    "label": "Thứ Ba",
+    "phong_dao_tao": "08:00 - 12:00 và 13:30 - 17:00",
+    "phong_ctsv": "08:00 - 12:00 và 13:30 - 17:00",
+    "phong_y_te": "07:30 - 17:30",
+    "xe_buyt": "06:30 - 20:30, giãn cách 30 phút mỗi chuyến (Tuyến 1 và Tuyến 2)",
+    "tu_van_tam_ly": "09:00 - 16:30 (theo lịch hẹn)"
+  },
+  "thu_tu": {
+    "label": "Thứ Tư",
+    "phong_dao_tao": "08:00 - 12:00 và 13:30 - 17:00 (có bàn hỗ trợ riêng về bảo lưu và thực tập)",
+    "phong_ctsv": "08:00 - 12:00 và 13:30 - 17:00",
+    "phong_y_te": "07:30 - 17:30 (tổ chức khám sức khỏe bổ sung buổi sáng)",
+    "xe_buyt": "06:30 - 20:30, giãn cách 30 phút mỗi chuyến (Tuyến 1 và Tuyến 2)",
+    "tu_van_tam_ly": "09:00 - 16:30 (theo lịch hẹn)"
+  },
+  "thu_nam": {
+    "label": "Thứ Năm",
+    "phong_dao_tao": "08:00 - 12:00 và 13:30 - 17:00",
+    "phong_ctsv": "08:00 - 12:00 và 13:30 - 17:00 (hỗ trợ hồ sơ ký túc xá)",
+    "phong_y_te": "07:30 - 17:30",
+    "xe_buyt": "06:30 - 20:30, giãn cách 30 phút mỗi chuyến (Tuyến 1 và Tuyến 2)",
+    "tu_van_tam_ly": "09:00 - 16:30 (theo lịch hẹn)"
+  },
+  "thu_sau": {
+    "label": "Thứ Sáu",
+    "phong_dao_tao": "08:00 - 12:00 và 13:30 - 16:30 (đóng quầy sớm 30 phút để tổng hợp hồ sơ tuần)",
+    "phong_ctsv": "08:00 - 12:00 và 13:30 - 17:00",
+    "phong_y_te": "07:30 - 17:30",
+    "xe_buyt": "06:30 - 20:30, giãn cách 30 phút mỗi chuyến (Tuyến 1 và Tuyến 2)",
+    "tu_van_tam_ly": "09:00 - 16:00 (theo lịch hẹn)"
+  },
+  "thu_bay": {
+    "label": "Thứ Bảy",
+    "phong_dao_tao": "Nghỉ làm việc",
+    "phong_ctsv": "Nghỉ làm việc",
+    "phong_y_te": "08:00 - 12:00 (trực sơ cứu buổi sáng)",
+    "xe_buyt": "06:30 - 20:30, giãn cách 30 phút mỗi chuyến (Tuyến 1 và Tuyến 2)",
+    "tu_van_tam_ly": "Nghỉ làm việc"
+  },
+  "chu_nhat": {
+    "label": "Chủ Nhật",
+    "phong_dao_tao": "Nghỉ làm việc",
+    "phong_ctsv": "Nghỉ làm việc",
+    "phong_y_te": "Nghỉ làm việc (khẩn cấp gọi trực ban 24/7 số 1900 1234)",
+    "xe_buyt": "Nghỉ chạy tuyến",
+    "tu_van_tam_ly": "Nghỉ làm việc"
+  }
+}
